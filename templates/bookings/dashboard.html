@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Venue Management System{% endblock %}
+
+{% block content %}
+<h1>My Dashboard</h1>
+
+<div style="text-align: center; margin-bottom: 2rem;">
+    <p style="font-size: 1.1rem; color: #555;">
+        Welcome back, <strong>{{ user.first_name|default:user.username }}</strong>! 
+        Here's your booking overview.
+    </p>
+</div>
+
+<!-- Statistics -->
+<div class="stats">
+    <div class="stat-box">
+        <div class="stat-number">{{ total_bookings }}</div>
+        <div class="stat-label">Total Bookings</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-number">{{ pending_bookings }}</div>
+        <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-number">{{ approved_bookings }}</div>
+        <div class="stat-label">Approved</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-number">{{ rejected_bookings }}</div>
+        <div class="stat-label">Rejected</div>
+    </div>
+</div>
+
+<!-- Bookings List -->
+<h2>My Bookings</h2>
+
+{% if bookings %}
+<div class="booking-grid">
+    {% for booking in bookings %}
+    <div class="card">
+        <div class="card-title">{{ booking.venue.name }}</div>
+        
+        <div class="card-text">
+            <strong>Location:</strong> {{ booking.venue.location }}
+        </div>
+
+        <div class="card-text">
+            <strong>Booking Date:</strong> <br>
+            {{ booking.booking_date|date:"M d, Y - h:i A" }}
+        </div>
+
+        <div class="card-text">
+            <strong>Price:</strong> <span style="color: #27ae60; font-weight: bold;">${{ booking.venue.price }}</span>
+        </div>
+
+        <div class="card-text">
+            <strong>Status:</strong> <br>
+            <span class="status-badge status-{{ booking.status }}">
+                {{ booking.get_status_display }}
+            </span>
+        </div>
+
+        {% if booking.admin_feedback %}
+        <div class="card-text" style="margin-top: 1rem; padding: 1rem; background-color: #f8f9fa; border-left: 3px solid #3498db; border-radius: 4px;">
+            <strong>Admin Feedback:</strong><br>
+            <p style="color: #555; margin-top: 0.5rem;">{{ booking.admin_feedback }}</p>
+        </div>
+        {% endif %}
+
+        <div class="card-text" style="font-size: 0.85rem; color: #7f8c8d;">
+            <strong>Booked on:</strong> {{ booking.created_at|date:"M d, Y" }}
+        </div>
+
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #ecf0f1;">
+            <a href="{% url 'venue_detail' booking.venue.pk %}" class="btn btn-primary">View Venue</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-bookings">
+    <p style="font-size: 1.1rem;">You haven't made any bookings yet.</p>
+    <a href="{% url 'home' %}" class="btn btn-success" style="margin-top: 1rem;">Browse Venues</a>
+</div>
+{% endif %}
+{% endblock %}

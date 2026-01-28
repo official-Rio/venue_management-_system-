@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Book {{ venue.name }} - Venue Management System{% endblock %}
+
+{% block content %}
+<h1>Book {{ venue.name }}</h1>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; max-width: 800px;">
+    <form method="POST">
+        {% csrf_token %}
+        
+        <h3>Booking Details</h3>
+
+        <div class="form-group">
+            <label><strong>Venue:</strong></label>
+            <p style="padding: 0.75rem; background-color: #ecf0f1; border-radius: 4px;">
+                {{ venue.name }}
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label><strong>Price:</strong></label>
+            <p style="padding: 0.75rem; background-color: #ecf0f1; border-radius: 4px;">
+                <span style="color: #27ae60; font-weight: bold; font-size: 1.2rem;">${{ venue.price }}</span>
+            </p>
+        </div>
+
+        <div class="form-group">
+            {{ form.as_p }}
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <input type="submit" value="Submit Booking Request" class="btn btn-success" style="font-size: 1rem; padding: 0.75rem 1.5rem;">
+            <a href="{% url 'venue_detail' venue.pk %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+
+    <div class="card" style="height: fit-content;">
+        <h4>Important</h4>
+        <p style="color: #555; margin-top: 1rem;">
+            <strong>Select your preferred booking date and time.</strong>
+        </p>
+        <ul style="margin: 1rem 0; padding-left: 1.5rem; color: #555;">
+            <li>Booking must be within venue availability</li>
+            <li>Status starts as <strong>Pending</strong></li>
+            <li>Admin will review and approve/reject</li>
+            <li>You'll get email notifications</li>
+            <li>Check dashboard for updates</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

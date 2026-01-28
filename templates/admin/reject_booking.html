@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Reject Booking - Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>❌ Reject Booking Request</h1>
+
+<div style="max-width: 600px; margin: 2rem auto;">
+    <div class="card">
+        <h3>Booking Details</h3>
+        
+        <div class="card-text" style="margin-top: 1rem;">
+            <strong>Venue:</strong> {{ booking.venue.name }}<br>
+            <strong>Customer:</strong> {{ booking.user.username }} ({{ booking.user.email }})<br>
+            <strong>Requested Date:</strong> {{ booking.booking_date|date:"M d, Y - h:i A" }}<br>
+            <strong>Location:</strong> {{ booking.venue.location }}<br>
+            <strong>Price:</strong> ${{ booking.venue.price }}
+        </div>
+
+        <div style="background-color: #f8d7da; padding: 1rem; border-radius: 4px; margin-top: 1.5rem; border-left: 4px solid #e74c3c;">
+            <strong>✗ Rejection Confirmation</strong>
+            <p style="margin-top: 0.5rem; color: #721c24;">
+                This booking will be rejected. The customer will see the rejected status in their dashboard.
+            </p>
+        </div>
+
+        <form method="POST" style="margin-top: 2rem;">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label><strong>Reason for Rejection:</strong></label>
+                <textarea name="feedback" placeholder="e.g., 'Venue is not available on that date.' or 'Date conflicts with another event.'" style="width: 100%; padding: 0.75rem; border: 1px solid #bdc3c7; border-radius: 4px; font-family: inherit;" rows="4" required></textarea>
+                <small style="color: #7f8c8d;">Provide a clear reason. The customer will see this message in their dashboard.</small>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn btn-danger" style="flex: 1;">✗ Confirm Rejection</button>
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary" style="flex: 1; text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

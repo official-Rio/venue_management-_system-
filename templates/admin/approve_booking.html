@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Approve Booking - Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>✅ Approve Booking Request</h1>
+
+<div style="max-width: 600px; margin: 2rem auto;">
+    <div class="card">
+        <h3>Booking Details</h3>
+        
+        <div class="card-text" style="margin-top: 1rem;">
+            <strong>Venue:</strong> {{ booking.venue.name }}<br>
+            <strong>Customer:</strong> {{ booking.user.username }} ({{ booking.user.email }})<br>
+            <strong>Requested Date:</strong> {{ booking.booking_date|date:"M d, Y - h:i A" }}<br>
+            <strong>Location:</strong> {{ booking.venue.location }}<br>
+            <strong>Price:</strong> ${{ booking.venue.price }}
+        </div>
+
+        <div style="background-color: #d4edda; padding: 1rem; border-radius: 4px; margin-top: 1.5rem; border-left: 4px solid #27ae60;">
+            <strong>✓ Approval Confirmation</strong>
+            <p style="margin-top: 0.5rem; color: #155724;">
+                This booking will be approved. The customer will see the approved status in their dashboard.
+            </p>
+        </div>
+
+        <form method="POST" style="margin-top: 2rem;">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label><strong>Message to Customer (Optional):</strong></label>
+                <textarea name="feedback" placeholder="e.g., 'Your booking is confirmed! Looking forward to seeing you.'" style="width: 100%; padding: 0.75rem; border: 1px solid #bdc3c7; border-radius: 4px; font-family: inherit;" rows="4"></textarea>
+                <small style="color: #7f8c8d;">This message will be visible to the customer in their dashboard.</small>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn btn-success" style="flex: 1;">✓ Confirm Approval</button>
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary" style="flex: 1; text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

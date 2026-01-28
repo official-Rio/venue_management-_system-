@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Venues{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Venue Management</h1>
+        <a href="{% url 'add_venue' %}" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus"></i> Add New Venue
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if venues %}
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Venue Name</th>
+                        <th>Location</th>
+                        <th>Price</th>
+                        <th>Available From</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for venue in venues %}
+                    <tr>
+                        <td class="align-middle">
+                            <strong>{{ venue.name }}</strong>
+                        </td>
+                        <td class="align-middle">{{ venue.location }}</td>
+                        <td class="align-middle">
+                            <span class="badge bg-success">Rs. {{ venue.price }}</span>
+                        </td>
+                        <td class="align-middle">
+                            {{ venue.available_from|date:"M d, Y" }}
+                        </td>
+                        <td class="align-middle">
+                            <a href="{% url 'edit_venue' venue.id %}" class="btn btn-sm btn-warning me-2">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a href="{% url 'delete_venue' venue.id %}" class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5">
+            <i class="fas fa-inbox fa-3x mb-3 d-block"></i>
+            <p class="mb-0">No venues yet. <a href="{% url 'add_venue' %}">Create your first venue!</a></p>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+.table {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.table-dark {
+    background-color: #2c3e50;
+}
+
+.btn-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.badge {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+}
+</style>
+{% endblock %}
